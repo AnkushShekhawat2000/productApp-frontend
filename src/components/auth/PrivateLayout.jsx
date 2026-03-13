@@ -5,7 +5,7 @@ export const PrivateLayout = () => {
 
   if (!isLoggedIn) {
     return (
-      <Link to="/login" style={{ color: "#fff" }}>
+      <Link to="/login" style={{ color: 'red' }}>
         Please Login
       </Link>
     );

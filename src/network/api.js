@@ -9,19 +9,29 @@ export const endpoints = {
 
 export class Auth {
   login = async (loginInfo) => {
-    const httpConfig = {
-      method: "POST",
-      data: loginInfo,
-    };
-
     try {
-      const response = await axios(endpoints.login, httpConfig);
+      const response = await axios.post(endpoints.login, loginInfo);
+      console.log("Login response:", response.data);
       const token = response.data.token;
       localStorage.setItem("token", token);
-      return { success: true };
+
+      if (response.data && response.data.status === 200) {
+        return {
+          success: true,
+          message: response.data.message,
+        };
+      } else {
+        return {
+          success: false,
+          message: response.data.message,
+        };
+      }
     } catch (error) {
-      console.log("API Call  failed", error.message);
-      return { success: false };
+      console.log("API call failed:", error.message);
+      return {
+        success: false,
+        message: "Something went wrong",
+      };
     }
   };
 
@@ -33,9 +43,24 @@ export class Auth {
 
     try {
       const response = await axios(endpoints.signup, httpConfig);
-      console.log(response);
+      console.log("API response:", response.data);
+      if (response.data.status === 201) {
+        return {
+          success: true,
+          message: response.data.message,
+        };
+      } else {
+        return {
+          success: false,
+          message: response.data.message,
+        };
+      }
     } catch (error) {
-      console.log("API Call  failed", error.message);
+      console.log("API Call failed:", error.message);
+      return {
+        success: false,
+        message: error.response?.data?.message,
+      };
     }
   };
 }
@@ -73,14 +98,11 @@ export async function deleteProduct(productId) {
       httpConfig,
     );
 
-  
-
     return {
       success: true,
       data: response.data,
     };
   } catch (error) {
-
     return {
       success: false,
       data: "Something went wrong",
@@ -89,7 +111,7 @@ export async function deleteProduct(productId) {
 }
 
 export async function getProductById(productId) {
-  const token = localStorage.getItem("token"); 
+  const token = localStorage.getItem("token");
 
   const httpConfig = {
     headers: {
@@ -105,7 +127,7 @@ export async function getProductById(productId) {
 
     return {
       success: true,
-      data: response.data.data, 
+      data: response.data.data,
     };
   } catch (error) {
     console.error(
@@ -121,7 +143,7 @@ export async function getProductById(productId) {
 }
 
 export async function addProduct(productData) {
-  const token = localStorage.getItem("token"); 
+  const token = localStorage.getItem("token");
 
   const httpConfig = {
     method: "POST",
@@ -134,14 +156,12 @@ export async function addProduct(productData) {
 
   try {
     const response = await axios(`${endpoints.products}`, httpConfig);
-    
+
     return {
       success: true,
       data: response.data,
     };
   } catch (error) {
-  
-
     return {
       success: false,
       data: "Something went wrong",
@@ -150,13 +170,13 @@ export async function addProduct(productData) {
 }
 
 export async function editProduct(productId, updatedData) {
-  const token = localStorage.getItem("token"); 
+  const token = localStorage.getItem("token");
 
   const httpConfig = {
     method: "PUT",
     headers: {
       Authorization: `Bearer: ${token}`,
-      "Content-Type": "application/json", 
+      "Content-Type": "application/json",
     },
     data: updatedData,
   };

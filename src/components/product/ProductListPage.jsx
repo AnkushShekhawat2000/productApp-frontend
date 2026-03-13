@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { deleteProduct, getAllProducts } from "../../network/api";
 import ProductCard from "./ProductCard";
-
+import { NavLink } from "react-router-dom";
+import "./productlist.css";
 const ProductListPage = () => {
   const [products, setProducts] = useState(null);
   const [apiStatus, setApiStatus] = useState("init");
@@ -35,15 +36,21 @@ const ProductListPage = () => {
   if (apiStatus === "init" || apiStatus === "pending") return <p>Loading...</p>;
 
   return (
-    <div className="product-cards">
-      {products.map((product) => (
-        <ProductCard
-          productInfo={product}
-          key={product._id}
-          onDelete={handleDelete}
-        />
-      ))}
+    <div className="main-container">
+        <nav className="header">
+          <NavLink to="/addProduct" className="link">Add Product</NavLink>
+        </nav>
+        <div className="product-cards">
+          {products.map((product) => (
+            <ProductCard
+              productInfo={product}
+              key={product._id}
+              onDelete={handleDelete}
+            />
+          ))}
     </div>
+    </div>
+    
   );
 };
 

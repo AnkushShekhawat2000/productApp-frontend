@@ -57,8 +57,7 @@ const EditProductPage = () => {
 
   return (
     <>
-      <h2>Edit Product Page</h2>
-
+      <h2 style={{ textAlign: "center" }}>Edit Product Page</h2>
       <div className="form-container">
         <form onSubmit={handleSubmit} className="edit-product-form">
           <label>Product Name</label>
@@ -81,10 +80,20 @@ const EditProductPage = () => {
           />
           <br />
 
-          <label>Description</label>
-          <textarea
-            name="description"
+          <label>Price</label>
+          <input
+            name="price"
+            type="number"
             required
+            placeholder="Price"
+            value={productData.price}
+            onChange={handleChange}
+          />
+          <br />
+
+          <label>Description</label>
+          <input
+            name="description"
             placeholder="Description"
             value={productData.description}
             onChange={handleChange}
@@ -94,7 +103,6 @@ const EditProductPage = () => {
           <label>Product Image URL</label>
           <input
             name="productImageUrl"
-            required
             placeholder="Image URL"
             value={productData.productImageUrl}
             onChange={handleChange}
