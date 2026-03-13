@@ -34,21 +34,27 @@ const ProductListPage = () => {
   if (apiStatus === "error") return <b>Something went wrong</b>;
 
   if (apiStatus === "init" || apiStatus === "pending") return <p>Loading...</p>;
+  
 
   return (
     <div className="main-container">
         <nav className="header">
           <NavLink to="/addProduct" className="link">Add Product</NavLink>
         </nav>
-        <div className="product-cards">
-          {products.map((product) => (
+         <div className="product-cards">
+        {products ? (
+          products.map((product) => (
             <ProductCard
-              productInfo={product}
               key={product._id}
+              productInfo={product}
               onDelete={handleDelete}
             />
-          ))}
-    </div>
+          ))
+        ) : (
+          <p>No products found.</p>
+        )}
+      </div>
+  
     </div>
     
   );

@@ -40,7 +40,12 @@ const EditProductPage = () => {
     e.preventDefault();
     setApiStatus("pending");
 
-    const { success } = await editProduct(id, productData);
+    const payload = {
+      ...productData,
+      price: Number(productData.price),
+    };
+
+    const { success } = await editProduct(id, payload);
 
     if (success) {
       setApiStatus("success");

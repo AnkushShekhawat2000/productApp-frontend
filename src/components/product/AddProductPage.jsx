@@ -10,7 +10,7 @@ const AddProduct = () => {
     e.preventDefault();
 
     const productName = e.target.productName.value.trim();
-    const price = e.target.price.value.trim();
+    const price = Number(e.target.price.value.trim());
     const category = e.target.category.value.trim();
     const description = e.target.description.value.trim();
     const productImageUrl = e.target.productImageUrl.value.trim();
