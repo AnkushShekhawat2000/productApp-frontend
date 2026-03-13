@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const baseUrl = "http://localhost:5000";
+// const baseUrl = "http://localhost:5000";
+const baseUrl="https://productapp-backend-i7rt.onrender.com";
 export const endpoints = {
   login: `${baseUrl}/auth/login`,
   signup: `${baseUrl}/auth/register`,
